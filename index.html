@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Family Tree Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title">
+        <h1>FamFable</h1>
+        <p class="subtitle">Create, edit & share your family tree</p>
+      </div>
+      <div class="controls">
+        <input id="search" placeholder="Search member..." oninput="searchMember()" />
+        <button onclick="toggleTheme()" class="small">Toggle Dark/Light</button>
+        <button onclick="exportTree()" class="small">Export JSON</button>
+        <button onclick="document.getElementById('importFile').click()" class="small">Import JSON</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importTree(event)">
+        <button onclick="downloadTreeImage()" class="small">Download Image</button>
+        <button onclick="clearAll()" class="small danger">Clear All</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <h2>Add / Edit Member</h2>
+
+      <label class="lbl">Name *</label>
+      <input id="name" placeholder="Enter name" />
+
+      <label class="lbl">Gender</label>
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label class="lbl">Date of Birth</label>
+      <input id="dob" type="date" />
+
+      <label class="lbl">Father</label>
+      <select id="father"><option value="">Select Father</option></select>
+
+      <label class="lbl">Mother</label>
+      <select id="mother"><option value="">Select Mother</option></select>
+
+      <label class="lbl">Profile Photo</label>
+      <input id="photo" type="file" accept="image/*" onchange="onPhotoChange(event)">
+      <img id="preview" alt="" class="preview" />
+
+      <div class="form-row">
+        <button onclick="saveMember()">Save Member</button>
+        <button onclick="clearForm()" class="muted">Reset</button>
+      </div>
+    </section>
+
+    <section class="card tree-card">
+      <h2>Family Tree</h2>
+      <div id="tree" class="tree-area"></div>
+    </section>
+
+    <section class="card details-card">
+      <h2>Member Details</h2>
+      <div id="details">Select a member to view details</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
